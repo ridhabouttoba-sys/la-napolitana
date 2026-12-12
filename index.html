@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Napolitana Restaurant — Cucina Italiana · Pizza Napoletana</title>
+<meta name="description" content="La Napolitana : cuisine italienne authentique et pizza napolitaine. Découvrez notre carte complète — entrées, pizzas, pâtes, risotto, grillades et desserts.">
+<meta name="theme-color" content="#F6EFE2">
+<meta property="og:title" content="La Napolitana Restaurant">
+<meta property="og:description" content="L'authenticité de Naples dans chaque assiette.">
+<meta property="og:image" content="assets/hero.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2F23'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23F6EFE2'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("ln-theme");
+      var l = localStorage.getItem("ln-lang");
+      var d = document.documentElement;
+      if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+      if (l === "ar") { d.setAttribute("lang", "ar"); d.setAttribute("dir", "rtl"); }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  /* ============ Tokens ============ */
+  :root {
+    --bg: #F6EFE2;
+    --surface: #FFFDF9;
+    --subtle: #ECE3D2;
+    --ink: #211B17;
+    --muted: #6C6157;
+    --accent: #8C2F23;
+    --olive: #4B5D3B;
+    --line: rgba(33, 27, 23, .13);
+    --line-strong: rgba(33, 27, 23, .30);
+    --on-accent: #FFFDF9;
+    --gold: #CBB582;
+    --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.22, .8, .24, 1);
+    --head-h: 56px;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #100D0B;
+    --surface: #191411;
+    --subtle: #221C18;
+    --ink: #F5EDE1;
+    --muted: #A69B8E;
+    --accent: #D46252;
+    --olive: #9CB082;
+    --line: rgba(245, 237, 225, .11);
+    --line-strong: rgba(245, 237, 225, .28);
+    --on-accent: #100D0B;
+    color-scheme: dark;
+  }
+  html[lang="ar"] {
+    --serif: "Cairo", system-ui, sans-serif;
+    --sans: "Cairo", system-ui, sans-serif;
+  }
+
+  /* ============ Base ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  bdi { unicode-bidi: isolate; }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--olive);
+  }
+  html[lang="ar"] .kicker { letter-spacing: 0; font-size: 13px; font-weight: 600; text-transform: none; }
+
+  /* ============ Shared controls ============ */
+  .ctrl { display: flex; align-items: center; gap: 6px; }
+  .lang {
+    display: inline-flex; align-items: center;
+    height: 34px; padding: 0 10px;
+    border: 1px solid currentColor; border-color: var(--ctrl-line, var(--line-strong));
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 12px; letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  .lang button { padding: 0 4px; height: 100%; opacity: .5; transition: opacity .2s; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  .lang button[data-l="ar"] { font-family: "Cairo", system-ui, sans-serif; font-size: 13px; letter-spacing: 0; }
+  .lang button.on { opacity: 1; font-weight: 600; }
+  .lang .sep { opacity: .35; }
+  .icon-btn {
+    width: 34px; height: 34px;
+    display: inline-grid; place-items: center;
+    border: 1px solid var(--ctrl-line, var(--line-strong));
+    border-radius: 999px;
+    flex: none;
+  }
+  .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-btn .i-sun { display: none; }
+  [data-theme="dark"] .theme-btn .i-sun { display: block; }
+  [data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+  /* ============ VIEW 1A — Hero ============ */
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+    color: #F5EDE1;
+    background: #100D0B;
+    isolation: isolate;
+  }
+  .hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .hero-media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    animation: kenburns 26s ease-in-out infinite alternate;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .hero-media img.ready { opacity: 1; }
+  @keyframes kenburns {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to   { transform: scale(1.16) translate3d(-1.6%, -1.2%, 0); }
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(120% 85% at 50% 45%, rgba(16, 13, 11, .28) 0%, rgba(16, 13, 11, .62) 62%, rgba(16, 13, 11, .9) 100%),
+      linear-gradient(180deg, rgba(16, 13, 11, .55) 0%, rgba(16, 13, 11, 0) 22%, rgba(16, 13, 11, 0) 62%, rgba(16, 13, 11, .78) 100%);
+  }
+  .hero-top {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: calc(14px + env(safe-area-inset-top)) clamp(16px, 4vw, 40px) 14px;
+    --ctrl-line: rgba(245, 237, 225, .34);
+  }
+  .hero-hours {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(245, 237, 225, .82);
+    display: flex; align-items: center; gap: 8px;
+    min-width: 0;
+  }
+  html[lang="ar"] .hero-hours { letter-spacing: 0; font-size: 13px; text-transform: none; }
+  .hero-hours .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+  .hero-hours span.txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .hero-kicker {
+    font-size: 10.5px; letter-spacing: .34em; font-weight: 500;
+    color: var(--gold);
+    margin: 0 0 22px;
+    opacity: 0; transform: translate3d(0, 10px, 0);
+    animation: rise 1.1s var(--ease) .25s forwards;
+  }
+  html[lang="ar"] .hero-kicker { letter-spacing: 0; font-size: 14px; font-weight: 600; }
+  .wordmark {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    line-height: .86;
+    letter-spacing: .02em;
+    opacity: 0; transform: translate3d(0, 14px, 0);
+    animation: rise 1.3s var(--ease) .4s forwards;
+  }
+  .wordmark .wm-la {
+    display: block;
+    font-size: clamp(15px, 3.6vw, 26px);
+    letter-spacing: .62em;
+    margin-bottom: .55em;
+    padding-inline-start: .62em;
+    font-weight: 500;
+  }
+  .wordmark .wm-main { display: block; font-size: clamp(46px, 12.6vw, 136px); }
+  html[lang="ar"] .wordmark { font-family: "Cairo", sans-serif; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+  html[lang="ar"] .wordmark .wm-main { font-size: clamp(46px, 13vw, 120px); }
+  .hero-rule { width: 44px; height: 1px; background: rgba(245, 237, 225, .45); margin: 28px auto 22px; opacity: 0; animation: fade 1s ease .8s forwards; }
+  .hero-tagline {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(19px, 2.6vw, 28px);
+    font-weight: 400;
+    color: rgba(245, 237, 225, .9);
+    opacity: 0; transform: translate3d(0, 10px, 0);
+    animation: rise 1.2s var(--ease) .75s forwards;
+  }
+  html[lang="ar"] .hero-tagline { font-family: "Cairo", sans-serif; font-style: normal; font-weight: 300; font-size: clamp(18px, 2.3vw, 24px); }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    font-size: 10.5px; letter-spacing: .32em; font-weight: 500;
+    color: rgba(245, 237, 225, .78);
+    padding: 8px 14px;
+    opacity: 0; animation: fade 1s ease 1.2s forwards;
+  }
+  html[lang="ar"] .scroll-cue { letter-spacing: 0; font-size: 13px; }
+  .scroll-cue .line { position: relative; width: 1px; height: 52px; background: rgba(245, 237, 225, .22); overflow: hidden; }
+  .scroll-cue .line::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 18px;
+    background: #F5EDE1;
+    animation: drip 2.2s cubic-bezier(.6, 0, .3, 1) infinite;
+  }
+  @keyframes drip { 0% { transform: translate3d(0, -20px, 0); } 100% { transform: translate3d(0, 56px, 0); } }
+  @keyframes rise { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* ============ VIEW 1B — Showcase ============ */
+  .section { padding: clamp(72px, 11vw, 140px) clamp(18px, 5vw, 56px); }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .sc-head { display: grid; gap: 14px; margin-bottom: clamp(40px, 6vw, 72px); max-width: 640px; }
+  .sc-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -.01em;
+  }
+  .sc-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+  html[lang="ar"] .sc-title { font-weight: 600; line-height: 1.3; letter-spacing: 0; font-size: clamp(30px, 5vw, 52px); }
+  html[lang="ar"] .sc-title em { font-style: normal; }
+  .sc-lede { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 520px; }
+
+  .dishes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(14px, 3vw, 36px);
+    row-gap: clamp(34px, 5vw, 64px);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .dishes > li:nth-child(even) { transform: translate3d(0, 48px, 0); }
+  .dishes { padding-bottom: 48px; }
+  @media (min-width: 900px) {
+    .dishes { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 80px; }
+    .dishes > li:nth-child(even) { transform: none; }
+    .dishes > li:nth-child(3n+2) { transform: translate3d(0, 80px, 0); }
+  }
+  .dish { display: block; width: 100%; text-align: start; }
+  .dish-media {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--subtle);
+  }
+  .dish-media img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.1s var(--ease), opacity .6s ease;
+    opacity: 0;
+  }
+  .dish-media img.ready { opacity: 1; }
+  @media (hover: hover) {
+    .dish:hover .dish-media img { transform: scale(1.045); }
+    .dish:hover .dish-name { color: var(--accent); }
+  }
+  .dish-meta { padding-top: 14px; display: grid; gap: 4px; }
+  .dish-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .dish-idx { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 15px; color: var(--muted); }
+  .dish-cat { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--olive); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[lang="ar"] .dish-cat { letter-spacing: 0; font-size: 12px; }
+  .dish-name {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(20px, 2.4vw, 27px);
+    line-height: 1.1;
+    transition: color .25s;
+  }
+  html[lang="ar"] .dish-name { font-weight: 600; font-size: clamp(16px, 2vw, 21px); line-height: 1.45; }
+  .dish-note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  html[lang="ar"] .dish-note { font-size: 13.5px; }
+  .dish-price { margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }
+
+  .reveal { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease), translate .9s var(--ease); }
+  .reveal.in { opacity: 1; translate: 0 0; }
+
+  /* ============ VIEW 1C — Portal + Footer ============ */
+  .portal-sec { padding-top: 0; }
+  .portal {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    padding: clamp(40px, 7vw, 88px) clamp(22px, 6vw, 80px);
+    text-align: center;
+    display: grid; justify-items: center; gap: 18px;
+  }
+  .portal::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .portal-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.08;
+    max-width: 760px;
+  }
+  html[lang="ar"] .portal-title { font-style: normal; font-weight: 600; line-height: 1.4; font-size: clamp(26px, 4vw, 42px); }
+  .portal-cats {
+    margin: 4px 0 10px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px;
+    color: var(--muted); font-size: 13px;
+    max-width: 640px;
+  }
+  .portal-cats span + span::before { content: "·"; margin-inline-end: 14px; color: var(--line-strong); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 30px;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 12.5px; font-weight: 600; letter-spacing: .22em;
+    border: 1px solid var(--accent);
+    transition: background-color .25s, color .25s;
+  }
+  html[lang="ar"] .btn-primary { letter-spacing: 0; font-size: 15px; }
+  @media (hover: hover) { .btn-primary:hover { background: transparent; color: var(--accent); } }
+
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: clamp(56px, 8vw, 96px) clamp(18px, 5vw, 56px) calc(32px + env(safe-area-inset-bottom));
+  }
+  .f-brand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500; font-size: clamp(28px, 4vw, 40px); letter-spacing: .08em;
+    margin: 0 0 6px;
+  }
+  html[lang="ar"] .f-brand { font-family: "Cairo", sans-serif; font-weight: 600; letter-spacing: 0; }
+  .f-sub { margin: 0 0 40px; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 18px; }
+  html[lang="ar"] .f-sub { font-style: normal; font-size: 15px; }
+  .f-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .f-grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; } }
+  .f-col h3 { margin: 0 0 12px; }
+  .f-col p { margin: 0; }
+  .f-hours { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+  .f-hours li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--line); padding-bottom: 4px; }
+  .f-hours li.today { color: var(--accent); font-weight: 600; }
+  .f-links { display: grid; gap: 10px; font-size: 15px; }
+  .f-link { display: inline-flex; align-items: center; gap: 10px; border-bottom: 1px solid transparent; width: fit-content; transition: border-color .2s, color .2s; }
+  .f-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  @media (hover: hover) { .f-link:hover { color: var(--accent); border-color: var(--accent); } }
+  .f-addr { font-size: 15px; line-height: 1.6; }
+  .f-bottom {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted); letter-spacing: .06em;
+  }
+  html[lang="ar"] .f-bottom { letter-spacing: 0; }
+
+  /* ============ VIEW 2 — Menu ============ */
+  .menu-view {
+    position: fixed; inset: 0; z-index: 50;
+    background: var(--bg);
+    overflow-y: auto; overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translate3d(6%, 0, 0);
+    visibility: hidden;
+    transition: transform .44s var(--ease), opacity .34s ease, visibility 0s linear .44s, background-color .35s ease;
+    will-change: transform, opacity;
+  }
+  [dir="rtl"] .menu-view { transform: translate3d(-6%, 0, 0); }
+  .menu-view.open, [dir="rtl"] .menu-view.open {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition: transform .44s var(--ease), opacity .34s ease, visibility 0s linear 0s, background-color .35s ease;
+  }
+  .mv-head {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+    transition: background-color .35s ease;
+  }
+  .mv-bar {
+    height: var(--head-h);
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 clamp(10px, 3vw, 28px);
+  }
+  .mv-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding-inline-end: 6px;
+    font-size: 13px; font-weight: 500;
+    flex: none;
+  }
+  .mv-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  [dir="rtl"] .mv-back svg { transform: scaleX(-1); }
+  .mv-brand {
+    flex: 1; min-width: 0; text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600; font-size: 15px; letter-spacing: .2em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[lang="ar"] .mv-brand { font-family: "Cairo", sans-serif; letter-spacing: 0; font-size: 15px; }
+  @media (max-width: 400px) { .mv-brand { font-size: 13px; letter-spacing: .12em; } }
+  @media (max-width: 340px) { .mv-brand { visibility: hidden; } }
+  .mv-bar .ctrl { flex: none; }
+  .search-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .mv-search { display: none; padding: 0 clamp(14px, 3vw, 28px) 12px; }
+  .mv-search.open { display: block; }
+  .mv-search-field { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); background: var(--surface); height: 44px; padding: 0 12px; }
+  .mv-search-field svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.6; flex: none; }
+  .mv-search input {
+    flex: 1; min-width: 0; height: 100%;
+    border: 0; outline: 0; background: transparent; color: var(--ink);
+    font: inherit; font-size: 16px;
+  }
+  .mv-search input::placeholder { color: var(--muted); }
+  .mv-search .clear { font-size: 12px; color: var(--muted); letter-spacing: .1em; padding: 6px; }
+
+  .mv-tabs {
+    overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mv-tabs::-webkit-scrollbar { display: none; }
+  .mv-track {
+    position: relative;
+    display: inline-flex; min-width: 100%;
+    padding: 0 clamp(6px, 3vw, 22px);
+  }
+  .tab {
+    flex: none;
+    padding: 13px 12px 14px;
+    font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color .2s;
+  }
+  html[lang="ar"] .tab { letter-spacing: 0; text-transform: none; font-size: 14px; font-weight: 500; padding: 11px 12px 12px; }
+  .tab.on { color: var(--ink); }
+  .mv-ind {
+    position: absolute; left: 0; bottom: 0;
+    width: 1px; height: 2px;
+    background: var(--accent);
+    transform-origin: 0 0;
+    transform: translate3d(0, 0, 0) scaleX(0);
+    transition: transform .38s cubic-bezier(.3, .75, .2, 1), opacity .2s;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .mv-ind.instant { transition: none; }
+  .mv-ind.hidden { opacity: 0; }
+
+  .mv-body {
+    max-width: 1120px; margin: 0 auto;
+    padding: 30px clamp(18px, 5vw, 48px) calc(96px + env(safe-area-inset-bottom));
+    min-height: calc(100vh - 120px);
+    touch-action: pan-y;
+  }
+  .mv-body.swap > * { animation: swapIn .26s ease both; }
+  @keyframes swapIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+
+  .cat { padding-bottom: 36px; }
+  .cat + .cat { padding-top: 26px; border-top: 1px solid var(--line-strong); }
+  .cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+  .cat-title {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.05;
+  }
+  html[lang="ar"] .cat-title { font-weight: 700; font-size: clamp(26px, 4vw, 38px); line-height: 1.4; }
+  .cat-count { font-size: 12px; color: var(--muted); white-space: nowrap; padding-bottom: 6px; letter-spacing: .06em; }
+  html[lang="ar"] .cat-count { letter-spacing: 0; font-size: 13px; }
+
+  .cat-note {
+    margin: 10px 0 4px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic; font-size: 18px; color: var(--muted);
+  }
+  html[lang="ar"] .cat-note { font-family: "Cairo", sans-serif; font-style: normal; font-size: 14.5px; }
+  .supp {
+    margin: 14px 0 6px;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 14px;
+    border: 1px solid var(--line-strong);
+    border-inline-start: 2px solid var(--olive);
+    background: var(--surface);
+    font-size: 13px; letter-spacing: .03em;
+  }
+  html[lang="ar"] .supp { letter-spacing: 0; font-size: 14px; }
+  .supp b { font-weight: 600; color: var(--accent); }
+
+  .cuisson { margin: 18px 0 8px; padding: 18px 16px 16px; border: 1px solid var(--line-strong); background: var(--surface); max-width: 620px; }
+  .cuisson-title { margin: 0 0 16px; font-family: var(--serif); font-size: 21px; font-weight: 500; font-style: italic; }
+  html[lang="ar"] .cuisson-title { font-style: normal; font-size: 16px; font-weight: 700; }
+  .cuisson-scale { position: relative; }
+  .cuisson-bar {
+    position: absolute; left: 10%; right: 10%; top: 6px; height: 2px;
+    background: linear-gradient(90deg, #6B2232, #A3332A, #C0674B, #8F5E43, #4E3A2E);
+  }
+  [dir="rtl"] .cuisson-bar { background: linear-gradient(270deg, #6B2232, #A3332A, #C0674B, #8F5E43, #4E3A2E); }
+  .cuisson ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .cuisson li { display: grid; justify-items: center; gap: 10px; text-align: center; font-size: 12px; line-height: 1.3; color: var(--muted); padding: 0 2px; }
+  html[lang="ar"] .cuisson li { font-size: 12px; }
+  .cuisson li i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+
+  .items { display: grid; grid-template-columns: 1fr; column-gap: 64px; margin-top: 10px; }
+  @media (min-width: 900px) { .items { grid-template-columns: 1fr 1fr; } }
+  .item {
+    position: relative;
+    padding: 18px 10px 17px;
+    margin: 0 -10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .item.flash { animation: flash 2.2s ease; }
+  @keyframes flash { 0%, 30% { background: var(--subtle); } 100% { background: transparent; } }
+  .item-sig {
+    display: block; margin-bottom: 4px;
+    font-size: 9.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  html[lang="ar"] .item-sig { letter-spacing: 0; font-size: 11.5px; }
+  .item-row { display: flex; align-items: baseline; gap: 10px; }
+  .item-name {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.2;
+    flex: 0 1 auto;
+  }
+  html[lang="ar"] .item-name { font-weight: 600; font-size: 17px; line-height: 1.5; }
+  .leader { flex: 1 1 18px; min-width: 18px; border-bottom: 1.5px dotted var(--line-strong); transform: translateY(-4px); }
+  .item-price { flex: none; font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .item-price small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .06em; margin-inline-start: 3px; }
+  html[lang="ar"] .item-price small { font-size: 12px; letter-spacing: 0; }
+  .item-desc { margin: 5px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 46ch; }
+  html[lang="ar"] .item-desc { font-size: 14px; line-height: 1.75; }
+  .empty { padding: 60px 0; text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 20px; }
+  html[lang="ar"] .empty { font-style: normal; font-size: 16px; }
+  .mv-foot { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+  html[lang="ar"] .mv-foot { letter-spacing: 0; font-size: 13px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; translate: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<main id="landing">
+
+  <!-- VIEW 1A — HERO -->
+  <header class="hero" aria-label="La Napolitana">
+    <div class="hero-media"><img id="heroImg" src="assets/hero.jpg" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
+    <div class="hero-top">
+      <div class="hero-hours"><span class="dot"></span><span class="txt" id="heroHours"></span></div>
+      <div class="ctrl">
+        <div class="lang" role="group" aria-label="Langue">
+          <button type="button" data-l="fr">FR</button><span class="sep">/</span><button type="button" data-l="ar">عربي</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" data-i18n-aria="theme" aria-label="Thème">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hero-center">
+      <p class="hero-kicker" data-i18n="kicker"></p>
+      <h1 class="wordmark" id="wordmark"></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tagline" data-i18n="tagline"></p>
+    </div>
+    <a class="scroll-cue" href="#selection"><span data-i18n="discover"></span><span class="line"></span></a>
+  </header>
+
+  <!-- VIEW 1B — SHOWCASE -->
+  <section class="section" id="selection">
+    <div class="wrap">
+      <div class="sc-head reveal">
+        <span class="kicker" data-i18n="sc_kicker"></span>
+        <h2 class="sc-title" data-i18n-html="sc_title"></h2>
+        <p class="sc-lede" data-i18n="sc_lede"></p>
+      </div>
+      <ul class="dishes" id="dishes"></ul>
+    </div>
+  </section>
+
+  <!-- VIEW 1C — PORTAL -->
+  <section class="section portal-sec">
+    <div class="wrap">
+      <div class="portal reveal">
+        <span class="kicker" data-i18n="portal_kicker"></span>
+        <h2 class="portal-title" data-i18n="portal_title"></h2>
+        <div class="portal-cats" id="portalCats"></div>
+        <button type="button" class="btn-primary" id="openMenu" data-i18n="portal_btn"></button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="f-brand" id="fBrand"></p>
+      <p class="f-sub" data-i18n="tagline"></p>
+      <div class="f-grid">
+        <div class="f-col">
+          <h3 class="kicker" data-i18n="f_address"></h3>
+          <p class="f-addr" id="fAddr"></p>
+          <div class="f-links" style="margin-top:14px">
+            <a class="f-link" id="fMaps" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span data-i18n="f_maps"></span>
+            </a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h3 class="kicker" data-i18n="f_hours"></h3>
+          <ul class="f-hours" id="fHours"></ul>
+        </div>
+        <div class="f-col">
+          <h3 class="kicker" data-i18n="f_contact"></h3>
+          <div class="f-links">
+            <a class="f-link" id="fPhone">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <bdi id="fPhoneTxt"></bdi>
+            </a>
+            <a class="f-link" href="https://www.instagram.com/restaurantlanapolitana" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+              <bdi>@restaurantlanapolitana</bdi>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span id="fCopy"></span>
+        <span data-i18n="f_cuisine"></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= VIEW 2 — MENU ================= -->
+<section class="menu-view" id="menuView" aria-hidden="true" aria-label="Carte">
+  <div class="mv-head" id="mvHead">
+    <div class="mv-bar">
+      <button type="button" class="mv-back" id="mvBack">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        <span data-i18n="back"></span>
+      </button>
+      <div class="mv-brand" id="mvBrand"></div>
+      <div class="ctrl">
+        <button type="button" class="icon-btn search-btn" id="searchBtn" aria-expanded="false" data-i18n-aria="search" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        </button>
+        <div class="lang" role="group" aria-label="Langue">
+          <button type="button" data-l="fr">FR</button><span class="sep">/</span><button type="button" data-l="ar">عربي</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" data-i18n-aria="theme" aria-label="Thème">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mv-search" id="mvSearch">
+      <label class="mv-search-field">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span class="sr-only" data-i18n="search"></span>
+        <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="clear" id="searchClear" data-i18n="clear"></button>
+      </label>
+    </div>
+    <nav class="mv-tabs" id="mvTabs">
+      <div class="mv-track" id="mvTrack" role="tablist"><span class="mv-ind" id="mvInd"></span></div>
+    </nav>
+  </div>
+  <div class="mv-body" id="mvBody"></div>
+</section>
+
+<script>
+const CONFIG = { brandName: "La Napolitana Restaurant", googleSheetCsvUrl: "" };
+
+/* ---------- Restaurant info (from Google Maps) ---------- */
+const INFO = {
+  address: {
+    fr: "Cité EPLF, en face de l'arrêt du Tramway, Bab Ezzouar, Alger",
+    ar: "مقابل محطة الترامواي، باب الزوار، الجزائر العاصمة"
+  },
+  phone: "+213 553 52 95 74",
+  mapsUrl: "https://www.google.com/maps/place/Restaurant+La+Napolitana/@36.7213587,3.185207,17z/data=!4m6!3m5!1s0x128e51416c6b173f:0xb700ff9739a3ef89!8m2!3d36.7213587!4d3.185207!16s%2Fg%2F11rg9j586_",
+  // index 0 = Monday … 6 = Sunday ; null = closed
+  hours: [["11:30","23:00"],["11:30","23:00"],["11:30","23:00"],["11:30","23:00"],["14:30","23:30"],["11:30","23:00"],["11:30","23:00"]]
+};
+
+/* ---------- Showcase (8 standout dishes in ./assets/) ---------- */
+const SHOWCASE = [
+  { img: "assets/pizza-burrata.jpg", name: "Pizza Burrata", note: { fr: "Burrata crémeuse, tomate fraîche, éclats de noix", ar: "بوراتا كريمية وطماطم طازجة وجوز مقرمش" } },
+  { img: "assets/penne-burrata-rossa.jpg", name: "Penne Burrata Rossa", note: { fr: "Sauce tomate mijotée, burrata fondante", ar: "صلصة طماطم مطهوة على مهل وبوراتا ذائبة" } },
+  { img: "assets/linguine-frutti-di-mare.jpg", name: "Linguine Frutti di Mare", note: { fr: "Fruits de mer, ail et herbes fraîches", ar: "ثمار البحر مع الثوم والأعشاب الطازجة" } },
+  { img: "assets/filet-boeuf.jpg", name: "Filet de Bœuf Grillé", note: { fr: "Pièce de bœuf tendre et juteuse, saisie au gril", ar: "قطعة فيليه بقري طرية وغنية بالعصارة مشوية بإتقان" } },
+  { img: "assets/burrata.jpg", name: "Burrata", note: { fr: "Cœur de stracciatella, filet de crème balsamique", ar: "قلب من الستراتشياتيلا مع لمسة كريمة البلسميك" } },
+  { img: "assets/pizza-napolitaine.jpg", name: "Napolitaine", note: { fr: "Sauce tomate maison, mozzarella, anchois et câpres", ar: "صلصة طماطم منزلية وموتزاريلا وأنشوفة وكبّار" } },
+  { img: "assets/tiramisu.jpg", name: "Tiramisu Classique", note: { fr: "Recette italienne traditionnelle au cacao", ar: "الوصفة الإيطالية التقليدية المرشوشة بالكاكاو" } },
+  { img: "assets/mojito.jpg", name: "Mojito Classique", note: { fr: "Fraîcheur vive de citron vert et menthe", ar: "انتعاش الليمون الأخضر وأوراق النعناع الطازجة" } }
+];
+
+const SIGNATURES = ["burrata","pizza burrata","penne burrata rossa","linguine frutti di mare","filet de boeuf a l'italienne","tiramisu pistacchio","marbonara","napolitaine"];
+
+/* ---------- Embedded fallback (74 items) ---------- */
+const FALLBACK_MENU = [{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Salade César","name_ar":"سلطة سيزر","desc_fr":"Une combinaison de laitue romaine, croûtons dorés, poulet grillé, tomate, maïs, fromage assaisonné avec une vinaigrette crémeuse","desc_ar":"مزيج من خس الرومين وخبز محمّص ذهبي ودجاج مشوي وطماطم وذرة وجبن، متبّل بصلصة كريمية","price":700},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Salade Caprese","name_ar":"سلطة كابريزي","desc_fr":"Une composition de tomates, de mozzarella, d'une touche de crème balsamique, d'herbes et d'huile d'olive extra vierge","desc_ar":"طماطم وموتزاريلا مع لمسة من كريمة البلسميك والأعشاب وزيت الزيتون البكر الممتاز","price":800},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Burrata","name_ar":"بوراتا","desc_fr":"Une burrata fraîche et crémeuse, délicatement farcie de stracciatella, bouquet de salade arrosé d'un filet de crème balsamique","desc_ar":"بوراتا طازجة وكريمية محشوّة بالستراتشياتيلا، مع باقة من السلطة ورشّة من كريمة البلسميك","price":1500},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Bruschetta Caprese","name_ar":"بروسكيتا كابريزي","desc_fr":"Pain torréfié, tomate, mozzarella, huile d'olive, crème balsamique","desc_ar":"خبز محمّص وطماطم وموتزاريلا وزيت زيتون وكريمة البلسميك","price":700},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Bruschetta Saumon","name_ar":"بروسكيتا بالسلمون","desc_fr":"Pain torréfié, saumon fumé, crème balsamique et sauce blanche","desc_ar":"خبز محمّص وسلمون مدخّن مع كريمة البلسميك وصلصة بيضاء","price":1000},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Bruschetta Crevette","name_ar":"بروسكيتا بالجمبري","desc_fr":"Pain torréfié, crevettes, crème balsamique et sauce blanche","desc_ar":"خبز محمّص وجمبري مع كريمة البلسميك وصلصة بيضاء","price":1000},{"category_fr":"Entrées Froides","category_ar":"مقبلات باردة","name_fr":"Frutti di Mare Freddi","name_ar":"ثمار البحر الباردة","desc_fr":"Sélection raffinée de fruits de mer frais et froids","desc_ar":"تشكيلة راقية من ثمار البحر الطازجة تُقدَّم باردة","price":1800},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Camembert rôti au miel et noix","name_ar":"كاممبير محمّص بالعسل والجوز","desc_fr":"Camembert moelleux au four, caramélisé avec du miel doré, agrémenté de noix croquantes et d'herbes fraîches","desc_ar":"جبن كاممبير طريّ مخبوز في الفرن ومكرمل بالعسل الذهبي، مع جوز مقرمش وأعشاب طازجة","price":750},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Mozzarella in Carrozza","name_ar":"موتزاريلا إن كاروتسا","desc_fr":"Mozzarella fondante enrobée d'une fine croûte, accompagnée d'une sauce tomate maison","desc_ar":"موتزاريلا ذائبة في قشرة رقيقة مقرمشة، تُقدَّم مع صلصة طماطم منزلية","price":850},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Formaggio al Forno","name_ar":"أجبان إيطالية بالفرن","desc_fr":"Sélection de fromages italiens cuits au four, agrémentée de fines tranches de tomate, d'herbes fraîches et de croûtons croustillants","desc_ar":"تشكيلة من الأجبان الإيطالية المخبوزة في الفرن، مع شرائح رقيقة من الطماطم وأعشاب طازجة وخبز محمّص مقرمش","price":1000},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Uova (Œuf) alla Pomodoro","name_ar":"بيض بصلصة الطماطم","desc_fr":"Œufs fondants dans une sauce tomate parfumée, mozzarella fondue et herbes de Provence, pain grillé","desc_ar":"بيض طريّ في صلصة طماطم عطرة مع موتزاريلا ذائبة وأعشاب بروفنسال، يُقدَّم مع خبز محمّص","price":850},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Funghi di Napolitana","name_ar":"فطر على الطريقة النابوليتانية","desc_fr":"Champignons sautés à l'italienne, parfumés aux saveurs méditerranéennes","desc_ar":"فطر مشوّح على الطريقة الإيطالية بنكهات متوسطية عطرة","price":1000},{"category_fr":"Entrées Chaudes","category_ar":"مقبلات ساخنة","name_fr":"Antipasto di Mari","name_ar":"أنتيباستو ثمار البحر","desc_fr":"Assortiment de fruits de mer poêlés avec une sauce tomate maison, relevés aux saveurs méditerranéennes","desc_ar":"تشكيلة من ثمار البحر المحمّرة في المقلاة بصلصة طماطم منزلية ونكهات متوسطية","price":1800},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Margherita","name_ar":"مارغريتا","desc_fr":"Sauce tomate maison, mozzarella","desc_ar":"صلصة طماطم منزلية وموتزاريلا","price":500},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Ortolana","name_ar":"أورتولانا","desc_fr":"Sauce tomate maison, mozzarella, légumes grillés (courgettes, poivrons, aubergines)","desc_ar":"صلصة طماطم منزلية وموتزاريلا وخضار مشوية من كوسة وفلفل وباذنجان","price":700},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Funghi","name_ar":"فونغي","desc_fr":"Sauce tomate maison, mozzarella, champignons frais","desc_ar":"صلصة طماطم منزلية وموتزاريلا وفطر طازج","price":900},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Al Pollo","name_ar":"بيتزا بالدجاج","desc_fr":"Sauce tomate maison, mozzarella, poulet grillé","desc_ar":"صلصة طماطم منزلية وموتزاريلا ودجاج مشوي","price":800},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Napolitaine","name_ar":"نابوليتانا","desc_fr":"Sauce tomate maison, mozzarella, anchois, olives, câpres","desc_ar":"صلصة طماطم منزلية وموتزاريلا وأنشوفة وزيتون وكبّار","price":1000},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Buon Gusto","name_ar":"بون غوستو","desc_fr":"Sauce tomate maison, mozzarella, viande fumée","desc_ar":"صلصة طماطم منزلية وموتزاريلا ولحم مدخّن","price":1300},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Pizza aux Crevettes","name_ar":"بيتزا بالجمبري","desc_fr":"Pizza napolitaine garnie de crevettes","desc_ar":"بيتزا نابوليتانية مزيّنة بالجمبري","price":1500},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Pizza Fruits de Mer","name_ar":"بيتزا ثمار البحر","desc_fr":"Pizza napolitaine garnie de fruits de mer","desc_ar":"بيتزا نابوليتانية مزيّنة بثمار البحر","price":1800},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Tonno","name_ar":"تونّو","desc_fr":"Sauce tomate maison, mozzarella, thon, oignons","desc_ar":"صلصة طماطم منزلية وموتزاريلا وتونة وبصل","price":1000},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Diavola","name_ar":"ديافولا","desc_fr":"Sauce tomate maison, mozzarella, viande, poivron, oignon","desc_ar":"صلصة طماطم منزلية وموتزاريلا ولحم وفلفل وبصل","price":950},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Fumata","name_ar":"فوماتا","desc_fr":"Sauce tomate maison, mozzarella, poulet fumé, oignons","desc_ar":"صلصة طماطم منزلية وموتزاريلا ودجاج مدخّن وبصل","price":1200},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Pizza 4 Fromaggi","name_ar":"بيتزا الأجبان الأربعة","desc_fr":"Sauce tomate maison, mozzarella, gruyère, roquefort, camembert","desc_ar":"صلصة طماطم منزلية وموتزاريلا وغرويير وروكفور وكاممبير","price":1100},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Sept Fromages (7)","name_ar":"بيتزا الأجبان السبعة","desc_fr":"Sauce fromagère, mozzarella, cheddar, camembert, gruyère, roquefort, gouda","desc_ar":"صلصة الجبن وموتزاريلا وشيدر وكاممبير وغرويير وروكفور وغودا","price":1300},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Norvégienne","name_ar":"النرويجية","desc_fr":"Sauce blanche, mozzarella, saumon fumé, tranche de citron","desc_ar":"صلصة بيضاء وموتزاريلا وسلمون مدخّن وشريحة ليمون","price":1500},{"category_fr":"Pizza Napolitaine","category_ar":"بيتزا نابوليتانية","name_fr":"Pizza Burrata","name_ar":"بيتزا بوراتا","desc_fr":"Sauce tomate maison, burrata, tomate fraîche, crème balsamique, noix","desc_ar":"صلصة طماطم منزلية وبوراتا وطماطم طازجة وكريمة البلسميك وجوز","price":1500},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Penne all'Arrabbiata","name_ar":"بيني أرابياتا","desc_fr":"Sauce tomate, tomate concassée, peperoncino","desc_ar":"صلصة طماطم وطماطم مفرومة وفلفل حار","price":700},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Spaghetti Bolognaise","name_ar":"سباغيتي بولونيز","desc_fr":"Viande hachée, sauce bolognaise","desc_ar":"لحم مفروم بصلصة البولونيز","price":900},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Spaghetti Aglio Olio Peperoncino","name_ar":"سباغيتي بالثوم وزيت الزيتون والفلفل الحار","desc_fr":"Spaghetti, ail, persil, peperoncino, huile d'olive","desc_ar":"سباغيتي بالثوم والبقدونس والفلفل الحار وزيت الزيتون","price":900},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Lasagne Sauce Bolognaise","name_ar":"لازانيا بصلصة البولونيز","desc_fr":"Lasagnes à la bolognaise","desc_ar":"لازانيا على طريقة البولونيز","price":1000},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Tagliatelle Alfredo","name_ar":"تالياتيلي ألفريدو","desc_fr":"Sauce fromagère, poulet pané, champignons frais","desc_ar":"صلصة الجبن ودجاج مقرمش وفطر طازج","price":1200},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Tagliatelles Poulet aux Champignons Frais","name_ar":"تالياتيلي بالدجاج والفطر الطازج","desc_fr":"Sauce blanche, poulet, champignons frais","desc_ar":"صلصة بيضاء ودجاج وفطر طازج","price":1000},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Penne à la Carbonara","name_ar":"بيني كاربونارا","desc_fr":"Sauce blanche, oignon, poulet fumé","desc_ar":"صلصة بيضاء وبصل ودجاج مدخّن","price":1200},{"category_fr":"Pasta","category_ar":"باستا","name_fr":"Penne Burrata Rossa","name_ar":"بيني بوراتا روسّا","desc_fr":"Sauce tomate, tomate concassée surmontées d'une burrata fondante","desc_ar":"صلصة طماطم وطماطم مفرومة تعلوها بوراتا ذائبة","price":1800},{"category_fr":"Raviolis","category_ar":"رافيولي","name_fr":"Raviolis au Poulet et Champignons","name_ar":"رافيولي بالدجاج والفطر","desc_fr":"Raviolis maison au poulet et champignons, servis avec une sauce onctueuse","desc_ar":"رافيولي منزلية بالدجاج والفطر، تُقدَّم مع صلصة كريمية ناعمة","price":1000},{"category_fr":"Raviolis","category_ar":"رافيولي","name_fr":"Raviolis Vita Rosa (Saumon Fumé)","name_ar":"رافيولي فيتا روزا بالسلمون المدخّن","desc_fr":"Raviolis maison au saumon fumé, nappés d'une sauce crémeuse","desc_ar":"رافيولي منزلية بالسلمون المدخّن مغطّاة بصلصة كريمية","price":1400},{"category_fr":"Raviolis","category_ar":"رافيولي","name_fr":"Raviolis aux Crevettes","name_ar":"رافيولي بالجمبري","desc_fr":"Raviolis maison aux crevettes, servis avec une sauce rosée","desc_ar":"رافيولي منزلية بالجمبري، تُقدَّم مع صلصة وردية","price":1500},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Spaghetti Aglio Olio Peperoncino aux Crevettes","name_ar":"سباغيتي بالثوم والفلفل الحار والجمبري","desc_fr":"Spaghetti, crevettes, ail, persil, peperoncino, huile d'olive","desc_ar":"سباغيتي بالجمبري والثوم والبقدونس والفلفل الحار وزيت الزيتون","price":1500},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Linguine aux Crevettes","name_ar":"لينغويني بالجمبري","desc_fr":"Crevettes, sauce tomate maison, ail et herbes","desc_ar":"جمبري بصلصة طماطم منزلية مع الثوم والأعشاب","price":1500},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Marbonara","name_ar":"ماربونارا","desc_fr":"Crevettes avec champignons frais, sauce rosée, ail et herbes fraîches","desc_ar":"جمبري مع فطر طازج وصلصة وردية وثوم وأعشاب طازجة","price":1700},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Tagliatelles au Saumon Fumé","name_ar":"تالياتيلي بالسلمون المدخّن","desc_fr":"Sauce rosée, saumon fumé","desc_ar":"صلصة وردية وسلمون مدخّن","price":1600},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Linguine Frutti di Mare","name_ar":"لينغويني بثمار البحر","desc_fr":"Une sélection de fruits de mer, sauce tomate maison, ail et herbes","desc_ar":"تشكيلة من ثمار البحر بصلصة طماطم منزلية مع الثوم والأعشاب","price":2000},{"category_fr":"Pasta ai Frutti di Mare","category_ar":"باستا بثمار البحر","name_fr":"Spaghetti Mare & Olio","name_ar":"سباغيتي ماري إي أوليو","desc_fr":"Fruits de mer variés, ail, huile d'olive extra vierge et herbes fraîches","desc_ar":"ثمار بحر متنوعة مع الثوم وزيت الزيتون البكر الممتاز والأعشاب الطازجة","price":2100},{"category_fr":"Risotto","category_ar":"ريزوتو","name_fr":"Risotto Poulet Champignons","name_ar":"ريزوتو بالدجاج والفطر","desc_fr":"Risotto crémeux au poulet et champignons","desc_ar":"ريزوتو كريمي بالدجاج والفطر","price":1200},{"category_fr":"Risotto","category_ar":"ريزوتو","name_fr":"Risotto Crevettes","name_ar":"ريزوتو بالجمبري","desc_fr":"Risotto aux crevettes et sauce rosée","desc_ar":"ريزوتو بالجمبري وصلصة وردية","price":1500},{"category_fr":"Risotto","category_ar":"ريزوتو","name_fr":"Risotto aux Frutti di Mare","name_ar":"ريزوتو بثمار البحر","desc_fr":"Risotto aux fruits de mer et sauce tomate","desc_ar":"ريزوتو بثمار البحر وصلصة الطماطم","price":1900},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Suprêmes de Poulet Grillé","name_ar":"صدور دجاج مشوية","desc_fr":"Poulet grillé à la perfection, tendre et savoureux","desc_ar":"دجاج مشوي بإتقان، طريّ وغني بالنكهة","price":900},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Poulet à la Milanaise","name_ar":"دجاج على الطريقة الميلانية","desc_fr":"Escalope panée, quartier de citron, sauce verde","desc_ar":"إسكالوب مقرمش مع شريحة ليمون وصلصة خضراء","price":1000},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Escalope à la Parisienne","name_ar":"إسكالوب على الطريقة الباريسية","desc_fr":"Escalope accompagnée d'une savoureuse sauce aux champignons","desc_ar":"إسكالوب يُقدَّم مع صلصة فطر شهية","price":1200},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Poulet Piccata","name_ar":"دجاج بيكاتا","desc_fr":"Escalopes de poulet dorées, accompagnées d'une sauce citronnée et de câpres","desc_ar":"شرائح دجاج ذهبية مع صلصة الليمون والكبّار","price":1200},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Cordon Bleu","name_ar":"كوردون بلو","desc_fr":"Escalopes de poulet panées garnies de fromage fondant et de poulet fumé","desc_ar":"شرائح دجاج مقرمشة محشوّة بالجبن الذائب والدجاج المدخّن","price":1200},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Pollo alla Cacciatora","name_ar":"دجاج كاتشاتورا","desc_fr":"Poulet mijoté dans une sauce tomate avec des poivrons, des olives, des oignons et des herbes","desc_ar":"دجاج مطهو على نار هادئة في صلصة طماطم مع الفلفل والزيتون والبصل والأعشاب","price":1400},{"category_fr":"Volailles & Plats","category_ar":"دواجن وأطباق","name_fr":"Poulet Parmigiana","name_ar":"دجاج بارميجانا","desc_fr":"Escalope de poulet panée, nappée d'une sauce tomate maison et de fromage fondant, accompagnée de pâtes","desc_ar":"إسكالوب دجاج مقرمش بصلصة طماطم منزلية وجبن ذائب، يُقدَّم مع الباستا","price":1400},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Entrecôte Grillée","name_ar":"أنتركوت مشوي","desc_fr":"Entrecôte grillée à la perfection, tendre et savoureuse","desc_ar":"أنتركوت مشوي بإتقان، طريّ وغني بالنكهة","price":2200},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Entrecôte Sauce Poivre","name_ar":"أنتركوت بصلصة الفلفل","desc_fr":"Entrecôte grillée, nappée d'une onctueuse sauce au poivre","desc_ar":"أنتركوت مشوي مغطّى بصلصة فلفل كريمية","price":2300},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Entrecôte Sauce Champignon","name_ar":"أنتركوت بصلصة الفطر","desc_fr":"Entrecôte grillée, nappée d'une délicate sauce aux champignons frais","desc_ar":"أنتركوت مشوي مغطّى بصلصة رقيقة من الفطر الطازج","price":2400},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Entrecôte à l'Italienne","name_ar":"أنتركوت على الطريقة الإيطالية","desc_fr":"Entrecôte grillée, sauce tomate parfumée, olives, herbes aromatiques, champignons frais et poivrons","desc_ar":"أنتركوت مشوي بصلصة طماطم عطرة مع الزيتون والأعشاب العطرية والفطر الطازج والفلفل","price":2500},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Filet de Bœuf Grillé","name_ar":"فيليه بقري مشوي","desc_fr":"Filet de bœuf grillé, une pièce tendre et juteuse","desc_ar":"فيليه بقري مشوي، قطعة طرية وغنية بالعصارة","price":2400},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Filet de Bœuf Sauce Poivre","name_ar":"فيليه بقري بصلصة الفلفل","desc_fr":"Tendre filet sublimé par une onctueuse sauce au poivre","desc_ar":"فيليه طريّ تزيّنه صلصة فلفل كريمية","price":2600},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Filet de Bœuf Sauce Champignon","name_ar":"فيليه بقري بصلصة الفطر","desc_fr":"Filet tendre nappé d'une savoureuse sauce aux champignons","desc_ar":"فيليه طريّ مغطّى بصلصة فطر شهية","price":2700},{"category_fr":"Viandes & Grillades","category_ar":"لحوم ومشويات","name_fr":"Filet de Bœuf à l'Italienne","name_ar":"فيليه بقري على الطريقة الإيطالية","desc_fr":"Filet tendre, sauce tomate parfumée, olives, herbes aromatiques, champignons frais et poivrons","desc_ar":"فيليه طريّ بصلصة طماطم عطرة مع الزيتون والأعشاب العطرية والفطر الطازج والفلفل","price":2900},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Jus d'Orange","name_ar":"عصير برتقال","desc_fr":"Jus frais pressé","desc_ar":"عصير طازج معصور في الحال","price":400},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Jus de Citron","name_ar":"عصير ليمون","desc_fr":"Citronnade fraîche maison","desc_ar":"ليموناضة منزلية منعشة","price":400},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Jus de Banane","name_ar":"عصير موز","desc_fr":"Jus onctueux à la banane","desc_ar":"عصير موز كريمي","price":400},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Mojito Classique","name_ar":"موهيتو كلاسيكي","desc_fr":"Fraîcheur citron vert et menthe","desc_ar":"انتعاش الليمون الأخضر والنعناع","price":400},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Pink Mojito","name_ar":"موهيتو وردي","desc_fr":"Mojito fruité aux notes rouges","desc_ar":"موهيتو فاكهي بنكهة الفواكه الحمراء","price":450},{"category_fr":"Jus Naturels","category_ar":"عصائر طبيعية","name_fr":"Cocktail du Jour","name_ar":"كوكتيل اليوم","desc_fr":"Création fraîche du bar","desc_ar":"ابتكار طازج من البار","price":500},{"category_fr":"Desserts","category_ar":"حلويات","name_fr":"Tiramisu Classique","name_ar":"تيراميسو كلاسيكي","desc_fr":"Recette italienne traditionnelle","desc_ar":"الوصفة الإيطالية التقليدية","price":600},{"category_fr":"Desserts","category_ar":"حلويات","name_fr":"Tiramisu Pistacchio","name_ar":"تيراميسو بالفستق","desc_fr":"Tiramisu crémeux à la pistache","desc_ar":"تيراميسو كريمي بالفستق","price":800},{"category_fr":"Desserts","category_ar":"حلويات","name_fr":"Nougat Glacé","name_ar":"نوغا مثلّجة","desc_fr":"Dessert glacé artisanal","desc_ar":"حلوى مثلّجة محضّرة يدوياً","price":500},{"category_fr":"Desserts","category_ar":"حلويات","name_fr":"Crème Brûlée","name_ar":"كريم بروليه","desc_fr":"Crème vanillée et fine croûte caramélisée","desc_ar":"كريمة بالفانيليا تعلوها قشرة رقيقة مكرملة","price":500},{"category_fr":"Desserts","category_ar":"حلويات","name_fr":"Fondant au Chocolat et sa Boule de Glace","name_ar":"فوندان الشوكولاتة مع كرة مثلّجات","desc_fr":"Cœur coulant au chocolat servi avec glace","desc_ar":"قلب شوكولاتة ذائب يُقدَّم مع المثلّجات","price":600}];
+
+/* ---------- i18n ---------- */
+const T = {
+  fr: {
+    kicker: "CUCINA ITALIANA · PIZZA NAPOLETANA",
+    tagline: "L'authenticité de Naples dans chaque assiette",
+    discover: "DÉCOUVRIR",
+    sc_kicker: "La sélection de la maison",
+    sc_title: "Les assiettes qui font <em>Naples</em>",
+    sc_lede: "Pâte travaillée avec patience, produits frais, cuisson vive : un aperçu de nos incontournables. Touchez une assiette pour l'explorer dans la carte.",
+    portal_kicker: "La carte",
+    portal_title: "Soixante-quatorze recettes, de Naples à la Méditerranée.",
+    portal_btn: "VOIR LA CARTE COMPLÈTE →",
+    f_address: "Adresse",
+    f_hours: "Horaires",
+    f_contact: "Contact",
+    f_maps: "Itinéraire sur Google Maps",
+    f_cuisine: "Cuisine italienne & napolitaine",
+    back: "Accueil",
+    brand: "LA NAPOLITANA",
+    all: "Tout",
+    search: "Rechercher un plat",
+    search_ph: "Rechercher un plat, un ingrédient…",
+    clear: "EFFACER",
+    no_results: "Aucun plat ne correspond à votre recherche.",
+    results: n => n + (n > 1 ? " résultats" : " résultat"),
+    count: n => n + (n > 1 ? " plats" : " plat"),
+    signature: "Signature",
+    currency: "DA",
+    ravioli_note: "Nos raviolis sont faits maison avec des ingrédients frais et authentiques.",
+    supp: "Supplément Parmesan",
+    cuisson: "Cuisson de la Viande",
+    cuisson_steps: ["Bleu", "Saignant", "À point", "Cuit", "Bien cuit"],
+    today: "Aujourd'hui",
+    closed: "Fermé",
+    days: ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"],
+    theme: "Changer de thème",
+    prices: "Prix en dinars algériens, service compris.",
+    rights: "Tous droits réservés"
+  },
+  ar: {
+    kicker: "مطبخ إيطالي · بيتزا نابوليتانية",
+    tagline: "أصالة نابولي في كل طبق",
+    discover: "تصفّح",
+    sc_kicker: "مختارات البيت",
+    sc_title: "أطباق تحمل روح <em>نابولي</em>",
+    sc_lede: "عجينة تُحضَّر بصبر، مكوّنات طازجة، وطهي على نار قوية: لمحة عن أشهر أطباقنا. اضغط على أي طبق لاكتشافه في المنيو.",
+    portal_kicker: "المنيو",
+    portal_title: "أربعة وسبعون طبقاً، من نابولي إلى ضفاف المتوسط.",
+    portal_btn: "عرض المنيو الكامل ←",
+    f_address: "العنوان",
+    f_hours: "أوقات العمل",
+    f_contact: "تواصل معنا",
+    f_maps: "الاتجاهات عبر خرائط غوغل",
+    f_cuisine: "مطبخ إيطالي ونابوليتاني",
+    back: "الرئيسية",
+    brand: "لا نابوليتانا",
+    all: "الكل",
+    search: "ابحث عن طبق",
+    search_ph: "ابحث عن طبق أو مكوّن…",
+    clear: "مسح",
+    no_results: "لا توجد أطباق مطابقة لبحثك.",
+    results: n => arCount(n, "نتيجة", "نتيجتان", "نتائج", "نتيجة"),
+    count: n => arCount(n, "طبق واحد", "طبقان", "أطباق", "طبقاً"),
+    signature: "طبق مميّز",
+    currency: "د.ج",
+    ravioli_note: "رافيولي محضّر منزلياً بمكونات طازجة وأصيلة.",
+    supp: "إضافة جبن البارميزان",
+    cuisson: "درجات استواء اللحم",
+    cuisson_steps: ["غير مطهو كثيراً", "متوسط النيء", "متوسط الاستواء", "مطهو", "مطهو جيداً"],
+    today: "اليوم",
+    closed: "مغلق",
+    days: ["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"],
+    theme: "تغيير المظهر",
+    prices: "الأسعار بالدينار الجزائري، الخدمة مشمولة.",
+    rights: "جميع الحقوق محفوظة"
+  }
+};
+function arCount(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return n + " " + few;
+  return n + " " + many;
+}
+
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+  .replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
+const fmtNum = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202F");
+const priceHTML = n => `<bdi>${fmtNum(n)}</bdi><small>${T[state.lang].currency}</small>`;
+const priceText = n => `${fmtNum(n)} ${T[state.lang].currency}`;
+const L = (o, k) => o[k + "_" + state.lang] || o[k + "_fr"] || "";
+
+const state = {
+  lang: document.documentElement.lang === "ar" ? "ar" : "fr",
+  theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+  menu: [],          // [{key, fr, ar, items:[...]}]
+  active: -1,        // -1 = Tout
+  query: "",
+  open: false,
+  pushed: false,
+  pendingCat: null,
+  pendingDish: null
+};
+
+/* ---------- CSV (RFC 4180) ---------- */
+function parseCSV(text) {
+  const rows = []; let row = []; let field = ""; let i = 0; let q = false;
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  while (i < text.length) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        q = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if (c === '"') { q = true; i++; continue; }
+    if (c === ",") { row.push(field); field = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c; i++;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ""));
+}
+function rowsToItems(rows) {
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  const idx = k => head.indexOf(k);
+  const need = ["category_fr", "name_fr", "price"];
+  if (need.some(k => idx(k) < 0)) throw new Error("CSV columns missing");
+  const hidden = new Set(["non", "no", "false", "0"]);
+  return rows.map(r => {
+    const g = k => (idx(k) >= 0 ? (r[idx(k)] || "").trim() : "");
+    return {
+      category_fr: g("category_fr"), category_ar: g("category_ar"),
+      name_fr: g("name_fr"), name_ar: g("name_ar"),
+      desc_fr: g("desc_fr"), desc_ar: g("desc_ar"),
+      price: parseInt(g("price").replace(/[^\d]/g, ""), 10) || 0,
+      available: g("available")
+    };
+  }).filter(it => it.name_fr && !hidden.has(norm(it.available)));
+}
+function groupMenu(items) {
+  const map = new Map();
+  items.forEach(it => {
+    const key = norm(it.category_fr);
+    if (!map.has(key)) map.set(key, { key, fr: it.category_fr, ar: it.category_ar || it.category_fr, items: [] });
+    map.get(key).items.push(it);
+  });
+  return Array.from(map.values());
+}
+async function loadSheet() {
+  const url = (CONFIG.googleSheetCsvUrl || "").trim();
+  if (!url) return;
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const items = rowsToItems(parseCSV(await res.text()));
+    if (!items.length) return;
+    state.menu = groupMenu(items);
+    if (state.active >= state.menu.length) state.active = -1;
+    renderAll();
+  } catch (e) {
+    /* Keep embedded menu silently */
+  }
+}
+
+/* ---------- Category features ---------- */
+const catFlags = key => ({
+  ravioli: key.includes("ravioli"),
+  parmesan: key === "pasta" || key.includes("ravioli") || key.includes("risotto") || key.includes("frutti di mare") || key.includes("seafood"),
+  cuisson: key.includes("viande") || key.includes("grillade")
+});
+
+/* ---------- Static text ---------- */
+function applyStatic() {
+  const t = T[state.lang];
+  $$("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  $$("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+  $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
+  $("#searchInput").placeholder = t.search_ph;
+  $("#wordmark").innerHTML = state.lang === "ar"
+    ? `<span class="wm-main">${t.brand}</span>`
+    : `<span class="wm-la">LA</span><span class="wm-main">NAPOLITANA</span>`;
+  $("#mvBrand").textContent = t.brand;
+  $("#fBrand").textContent = t.brand;
+  $("#fCopy").textContent = `© ${new Date().getFullYear()} ${t.brand} — ${t.rights}`;
+  $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === state.lang));
+  document.title = state.lang === "ar" ? "لا نابوليتانا — مطبخ إيطالي وبيتزا نابوليتانية" : "La Napolitana Restaurant — Cucina Italiana · Pizza Napoletana";
+  renderInfo();
+}
+const timeRange = h => `<bdi dir="ltr">${h[0]} – ${h[1]}</bdi>`;
+function todayIdx() { return (new Date().getDay() + 6) % 7; }
+function renderInfo() {
+  const t = T[state.lang];
+  const th = INFO.hours[todayIdx()];
+  $("#heroHours").innerHTML = `${t.today} · ${th ? timeRange(th) : t.closed}`;
+  $("#fHours").innerHTML = INFO.hours.map((h, i) =>
+    `<li class="${i === todayIdx() ? "today" : ""}"><span>${t.days[i]}</span><span>${h ? timeRange(h) : t.closed}</span></li>`).join("");
+  $("#fAddr").textContent = INFO.address[state.lang] || INFO.address.fr;
+  $("#fMaps").href = INFO.mapsUrl;
+  const ph = $("#fPhone");
+  if (INFO.phone) {
+    ph.hidden = false;
+    ph.href = "tel:" + INFO.phone.replace(/[^\d+]/g, "");
+    $("#fPhoneTxt").textContent = INFO.phone;
+  } else ph.hidden = true;
+}
+
+/* ---------- Showcase ---------- */
+function findItem(name) {
+  const n = norm(name);
+  for (let c = 0; c < state.menu.length; c++) {
+    const it = state.menu[c].items.find(x => norm(x.name_fr) === n);
+    if (it) return { it, c };
+  }
+  return null;
+}
+let io;
+function renderShowcase() {
+  const ul = $("#dishes");
+  ul.innerHTML = SHOWCASE.map((d, i) => {
+    const f = findItem(d.name);
+    if (!f) return "";
+    const cat = state.menu[f.c];
+    return `<li class="reveal" style="transition-delay:${(i % 3) * 90}ms">
+      <button type="button" class="dish" data-name="${esc(d.name)}">
+        <figure class="dish-media"><img src="${esc(d.img)}" alt="${esc(L(f.it, "name"))}" loading="lazy" decoding="async" width="800" height="1000"></figure>
+        <div class="dish-meta">
+          <div class="dish-top"><span class="dish-idx">${String(i + 1).padStart(2, "0")}</span><span class="dish-cat">${esc(state.lang === "ar" ? cat.ar : cat.fr)}</span></div>
+          <h3 class="dish-name">${esc(L(f.it, "name"))}</h3>
+          <p class="dish-note">${esc(d.note[state.lang])}</p>
+          <span class="dish-price">${priceHTML(f.it.price).replace("<small>", " <small>")}</span>
+        </div>
+      </button></li>`;
+  }).join("");
+  $$("img", ul).forEach(img => {
+    const done = () => img.classList.add("ready");
+    if (img.complete && img.naturalWidth) done(); else img.addEventListener("load", done, { once: true });
+  });
+  observeReveals();
+  $("#portalCats").innerHTML = state.menu.map(c => `<span>${esc(state.lang === "ar" ? c.ar : c.fr)}</span>`).join("");
+}
+function observeReveals() {
+  const els = $$(".reveal:not(.in)");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  if (!io) io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+}
+
+/* ---------- Menu view ---------- */
+function renderTabs() {
+  const t = T[state.lang];
+  const track = $("#mvTrack");
+  const ind = $("#mvInd");
+  track.innerHTML = "";
+  const mk = (label, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.dataset.i = i; b.textContent = label;
+    track.appendChild(b);
+  };
+  mk(t.all, -1);
+  state.menu.forEach((c, i) => mk(state.lang === "ar" ? c.ar : c.fr, i));
+  track.appendChild(ind);
+}
+function catBlock(c, ci, items, showNotes) {
+  const t = T[state.lang];
+  const f = catFlags(c.key);
+  let notes = "";
+  if (showNotes) {
+    if (f.ravioli) notes += `<p class="cat-note">${t.ravioli_note}</p>`;
+    if (f.parmesan) notes += `<div class="supp"><span>${t.supp}</span><span aria-hidden="true">—</span><b>${priceHTML(350).replace("<small>", " <small>")}</b></div>`;
+    if (f.cuisson) notes += `<div class="cuisson"><p class="cuisson-title">${t.cuisson}</p><div class="cuisson-scale"><div class="cuisson-bar"></div><ol>${
+      t.cuisson_steps.map((s, i) => `<li><i style="--c:${["#6B2232", "#A3332A", "#C0674B", "#8F5E43", "#4E3A2E"][i]}"></i><span>${s}</span></li>`).join("")}</ol></div></div>`;
+  }
+  return `<section class="cat" data-c="${ci}">
+    <div class="cat-head"><h2 class="cat-title">${esc(state.lang === "ar" ? c.ar : c.fr)}</h2><span class="cat-count">${t.count(items.length)}</span></div>
+    ${notes}
+    <div class="items">${items.map(it => itemHTML(it)).join("")}</div>
+  </section>`;
+}
+function itemHTML(it) {
+  const sig = SIGNATURES.includes(norm(it.name_fr));
+  return `<article class="item" data-n="${esc(norm(it.name_fr))}">
+    ${sig ? `<span class="item-sig">${T[state.lang].signature}</span>` : ""}
+    <div class="item-row"><h3 class="item-name">${esc(L(it, "name"))}</h3><span class="leader" aria-hidden="true"></span><span class="item-price">${priceHTML(it.price)}</span></div>
+    ${L(it, "desc") ? `<p class="item-desc">${esc(L(it, "desc"))}</p>` : ""}
+  </article>`;
+}
+function renderMenu(animate) {
+  const body = $("#mvBody");
+  const t = T[state.lang];
+  let html = "";
+  if (state.query) {
+    const q = norm(state.query);
+    let total = 0;
+    state.menu.forEach((c, ci) => {
+      const hits = c.items.filter(it => norm([it.name_fr, it.name_ar, it.desc_fr, it.desc_ar, c.fr, c.ar].join(" ")).includes(q));
+      if (hits.length) { total += hits.length; html += catBlock(c, ci, hits, false); }
+    });
+    html = total ? `<p class="cat-count" style="margin:0 0 12px">${t.results(total)}</p>` + html : `<p class="empty">${t.no_results}</p>`;
+  } else if (state.active === -1) {
+    html = state.menu.map((c, ci) => catBlock(c, ci, c.items, true)).join("");
+  } else {
+    const c = state.menu[state.active];
+    html = catBlock(c, state.active, c.items, true);
+  }
+  html += `<p class="mv-foot">${t.prices}</p>`;
+  body.innerHTML = html;
+  if (animate) { body.classList.remove("swap"); void body.offsetWidth; body.classList.add("swap"); }
+}
+function moveIndicator(instant) {
+  const ind = $("#mvInd");
+  const tab = state.query ? null : $(`.tab[data-i="${state.active}"]`);
+  $$(".tab").forEach(b => { const on = b === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  if (!tab) { ind.classList.add("hidden"); return; }
+  ind.classList.remove("hidden");
+  ind.classList.toggle("instant", !!instant);
+  ind.style.transform = `translate3d(${tab.offsetLeft + 12}px,0,0) scaleX(${Math.max(tab.offsetWidth - 24, 8)})`;
+  if (instant) { void ind.offsetWidth; ind.classList.remove("instant"); }
+  // keep active tab visible (center)
+  const sc = $("#mvTabs");
+  let target = tab.offsetLeft - (sc.clientWidth - tab.offsetWidth) / 2;
+  const max = sc.scrollWidth - sc.clientWidth;
+  target = Math.max(0, Math.min(max, target));
+  if (state.lang === "ar") target = target - max; // RTL scrollLeft is ≤ 0
+  sc.scrollTo({ left: target, behavior: instant ? "auto" : "smooth" });
+}
+function selectCat(i, opts = {}) {
+  if (i < -1 || i >= state.menu.length) return;
+  const same = i === state.active && !state.query;
+  state.active = i;
+  if (state.query) clearSearch(true);
+  if (!same || opts.force) renderMenu(!opts.noAnim);
+  moveIndicator(!!opts.instant);
+  if (!opts.keepScroll) $("#menuView").scrollTop = 0;
+}
+
+/* ---------- Search ---------- */
+function toggleSearch(force) {
+  const box = $("#mvSearch"), btn = $("#searchBtn");
+  const open = typeof force === "boolean" ? force : !box.classList.contains("open");
+  box.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+  if (open) setTimeout(() => $("#searchInput").focus({ preventScroll: true }), 30);
+  else clearSearch();
+}
+function clearSearch(silent) {
+  $("#searchInput").value = "";
+  if (!state.query) return;
+  state.query = "";
+  if (!silent) { renderMenu(true); moveIndicator(true); }
+}
+
+/* ---------- Open / close (hash routed) ---------- */
+function openMenu(cat, dish) {
+  state.pendingCat = cat == null ? -1 : cat;
+  state.pendingDish = dish || null;
+  if (location.hash !== "#carte") { state.pushed = true; location.hash = "carte"; }
+  else route();
+}
+function closeMenu() {
+  if (state.pushed) history.back();
+  else { history.replaceState(null, "", location.pathname + location.search); route(); }
+}
+function route() {
+  const mv = $("#menuView");
+  if (location.hash === "#carte") {
+    const cat = state.pendingCat == null ? (state.open ? state.active : -1) : state.pendingCat;
+    const dish = state.pendingDish;
+    state.pendingCat = state.pendingDish = null;
+    if (state.query) clearSearch(true);
+    $("#mvSearch").classList.remove("open"); $("#searchBtn").setAttribute("aria-expanded", "false");
+    state.active = cat;
+    renderMenu(false);
+    if (!state.open) {
+      state.open = true;
+      document.documentElement.classList.add("menu-open");
+      mv.classList.add("open");
+      mv.setAttribute("aria-hidden", "false");
+    }
+    mv.scrollTop = 0;
+    requestAnimationFrame(() => {
+      moveIndicator(true);
+      if (dish) {
+        const el = $(`.item[data-n="${CSS.escape(norm(dish))}"]`, mv);
+        if (el) {
+          const headH = $("#mvHead").offsetHeight;
+          const top = el.getBoundingClientRect().top - mv.getBoundingClientRect().top + mv.scrollTop - headH - 14;
+          if (top > 0) mv.scrollTop = top;
+          el.classList.add("flash");
+        }
+      }
+    });
+  } else if (state.open) {
+    state.open = false;
+    state.pushed = false;
+    mv.classList.remove("open");
+    mv.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("menu-open");
+  }
+}
+
+/* ---------- Theme / language ---------- */
+function setTheme(th) {
+  state.theme = th;
+  document.documentElement.setAttribute("data-theme", th);
+  $('meta[name="theme-color"]').setAttribute("content", th === "dark" ? "#100D0B" : "#F6EFE2");
+  try { localStorage.setItem("ln-theme", th); } catch (e) {}
+}
+function setLang(l) {
+  if (l === state.lang) return;
+  state.lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  try { localStorage.setItem("ln-lang", l); } catch (e) {}
+  renderAll(true);
+}
+function renderAll(keepScroll) {
+  applyStatic();
+  renderShowcase();
+  renderTabs();
+  renderMenu(false);
+  if (state.open) requestAnimationFrame(() => moveIndicator(true));
+}
+
+/* ---------- Events ---------- */
+function bind() {
+  document.addEventListener("click", e => {
+    const lb = e.target.closest(".lang button"); if (lb) { setLang(lb.dataset.l); return; }
+    if (e.target.closest(".theme-btn")) { setTheme(state.theme === "dark" ? "light" : "dark"); return; }
+    const dish = e.target.closest(".dish");
+    if (dish) { const f = findItem(dish.dataset.name); openMenu(f ? f.c : -1, dish.dataset.name); return; }
+    const tab = e.target.closest(".tab"); if (tab) { selectCat(parseInt(tab.dataset.i, 10)); return; }
+  });
+  $("#openMenu").addEventListener("click", () => openMenu(-1));
+  $("#mvBack").addEventListener("click", closeMenu);
+  $("#searchBtn").addEventListener("click", () => toggleSearch());
+  $("#searchClear").addEventListener("click", e => { e.preventDefault(); clearSearch(); $("#searchInput").focus(); });
+  let st;
+  $("#searchInput").addEventListener("input", e => {
+    clearTimeout(st);
+    st = setTimeout(() => {
+      state.query = e.target.value.trim();
+      renderMenu(false); moveIndicator(true);
+      $("#menuView").scrollTop = 0;
+    }, 90);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !state.open) return;
+    if ($("#mvSearch").classList.contains("open")) toggleSearch(false); else closeMenu();
+  });
+  window.addEventListener("hashchange", route);
+  window.addEventListener("resize", () => { if (state.open) moveIndicator(true); });
+
+  // Swipe between categories
+  const body = $("#mvBody");
+  let sx = 0, sy = 0, stt = 0, tracking = false;
+  body.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; stt = Date.now(); tracking = true;
+  }, { passive: true });
+  body.addEventListener("touchend", e => {
+    if (!tracking || state.query) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - stt > 700) return;
+    const forward = state.lang === "ar" ? dx > 0 : dx < 0;
+    const next = state.active + (forward ? 1 : -1);
+    if (next >= -1 && next < state.menu.length) selectCat(next);
+  }, { passive: true });
+
+  // Hero image fade-in
+  const hi = $("#heroImg");
+  const ready = () => hi.classList.add("ready");
+  if (hi.complete && hi.naturalWidth) ready(); else hi.addEventListener("load", ready, { once: true });
+}
+
+/* ---------- Boot ---------- */
+state.menu = groupMenu(FALLBACK_MENU);
+bind();
+renderAll();
+route();
+loadSheet();
+</script>
+</body>
+</html>

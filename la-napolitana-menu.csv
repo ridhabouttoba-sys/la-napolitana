@@ -1,0 +1,75 @@
+﻿category_fr,category_ar,name_fr,name_ar,desc_fr,desc_ar,price,available
+Entrées Froides,مقبلات باردة,Salade César,سلطة سيزر,"Une combinaison de laitue romaine, croûtons dorés, poulet grillé, tomate, maïs, fromage assaisonné avec une vinaigrette crémeuse",مزيج من خس الرومين وخبز محمّص ذهبي ودجاج مشوي وطماطم وذرة وجبن، متبّل بصلصة كريمية,700,oui
+Entrées Froides,مقبلات باردة,Salade Caprese,سلطة كابريزي,"Une composition de tomates, de mozzarella, d'une touche de crème balsamique, d'herbes et d'huile d'olive extra vierge",طماطم وموتزاريلا مع لمسة من كريمة البلسميك والأعشاب وزيت الزيتون البكر الممتاز,800,oui
+Entrées Froides,مقبلات باردة,Burrata,بوراتا,"Une burrata fraîche et crémeuse, délicatement farcie de stracciatella, bouquet de salade arrosé d'un filet de crème balsamique",بوراتا طازجة وكريمية محشوّة بالستراتشياتيلا، مع باقة من السلطة ورشّة من كريمة البلسميك,1500,oui
+Entrées Froides,مقبلات باردة,Bruschetta Caprese,بروسكيتا كابريزي,"Pain torréfié, tomate, mozzarella, huile d'olive, crème balsamique",خبز محمّص وطماطم وموتزاريلا وزيت زيتون وكريمة البلسميك,700,oui
+Entrées Froides,مقبلات باردة,Bruschetta Saumon,بروسكيتا بالسلمون,"Pain torréfié, saumon fumé, crème balsamique et sauce blanche",خبز محمّص وسلمون مدخّن مع كريمة البلسميك وصلصة بيضاء,1000,oui
+Entrées Froides,مقبلات باردة,Bruschetta Crevette,بروسكيتا بالجمبري,"Pain torréfié, crevettes, crème balsamique et sauce blanche",خبز محمّص وجمبري مع كريمة البلسميك وصلصة بيضاء,1000,oui
+Entrées Froides,مقبلات باردة,Frutti di Mare Freddi,ثمار البحر الباردة,Sélection raffinée de fruits de mer frais et froids,تشكيلة راقية من ثمار البحر الطازجة تُقدَّم باردة,1800,oui
+Entrées Chaudes,مقبلات ساخنة,Camembert rôti au miel et noix,كاممبير محمّص بالعسل والجوز,"Camembert moelleux au four, caramélisé avec du miel doré, agrémenté de noix croquantes et d'herbes fraîches",جبن كاممبير طريّ مخبوز في الفرن ومكرمل بالعسل الذهبي، مع جوز مقرمش وأعشاب طازجة,750,oui
+Entrées Chaudes,مقبلات ساخنة,Mozzarella in Carrozza,موتزاريلا إن كاروتسا,"Mozzarella fondante enrobée d'une fine croûte, accompagnée d'une sauce tomate maison",موتزاريلا ذائبة في قشرة رقيقة مقرمشة، تُقدَّم مع صلصة طماطم منزلية,850,oui
+Entrées Chaudes,مقبلات ساخنة,Formaggio al Forno,أجبان إيطالية بالفرن,"Sélection de fromages italiens cuits au four, agrémentée de fines tranches de tomate, d'herbes fraîches et de croûtons croustillants",تشكيلة من الأجبان الإيطالية المخبوزة في الفرن، مع شرائح رقيقة من الطماطم وأعشاب طازجة وخبز محمّص مقرمش,1000,oui
+Entrées Chaudes,مقبلات ساخنة,Uova (Œuf) alla Pomodoro,بيض بصلصة الطماطم,"Œufs fondants dans une sauce tomate parfumée, mozzarella fondue et herbes de Provence, pain grillé",بيض طريّ في صلصة طماطم عطرة مع موتزاريلا ذائبة وأعشاب بروفنسال، يُقدَّم مع خبز محمّص,850,oui
+Entrées Chaudes,مقبلات ساخنة,Funghi di Napolitana,فطر على الطريقة النابوليتانية,"Champignons sautés à l'italienne, parfumés aux saveurs méditerranéennes",فطر مشوّح على الطريقة الإيطالية بنكهات متوسطية عطرة,1000,oui
+Entrées Chaudes,مقبلات ساخنة,Antipasto di Mari,أنتيباستو ثمار البحر,"Assortiment de fruits de mer poêlés avec une sauce tomate maison, relevés aux saveurs méditerranéennes",تشكيلة من ثمار البحر المحمّرة في المقلاة بصلصة طماطم منزلية ونكهات متوسطية,1800,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Margherita,مارغريتا,"Sauce tomate maison, mozzarella",صلصة طماطم منزلية وموتزاريلا,500,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Ortolana,أورتولانا,"Sauce tomate maison, mozzarella, légumes grillés (courgettes, poivrons, aubergines)",صلصة طماطم منزلية وموتزاريلا وخضار مشوية من كوسة وفلفل وباذنجان,700,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Funghi,فونغي,"Sauce tomate maison, mozzarella, champignons frais",صلصة طماطم منزلية وموتزاريلا وفطر طازج,900,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Al Pollo,بيتزا بالدجاج,"Sauce tomate maison, mozzarella, poulet grillé",صلصة طماطم منزلية وموتزاريلا ودجاج مشوي,800,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Napolitaine,نابوليتانا,"Sauce tomate maison, mozzarella, anchois, olives, câpres",صلصة طماطم منزلية وموتزاريلا وأنشوفة وزيتون وكبّار,1000,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Buon Gusto,بون غوستو,"Sauce tomate maison, mozzarella, viande fumée",صلصة طماطم منزلية وموتزاريلا ولحم مدخّن,1300,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Pizza aux Crevettes,بيتزا بالجمبري,Pizza napolitaine garnie de crevettes,بيتزا نابوليتانية مزيّنة بالجمبري,1500,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Pizza Fruits de Mer,بيتزا ثمار البحر,Pizza napolitaine garnie de fruits de mer,بيتزا نابوليتانية مزيّنة بثمار البحر,1800,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Tonno,تونّو,"Sauce tomate maison, mozzarella, thon, oignons",صلصة طماطم منزلية وموتزاريلا وتونة وبصل,1000,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Diavola,ديافولا,"Sauce tomate maison, mozzarella, viande, poivron, oignon",صلصة طماطم منزلية وموتزاريلا ولحم وفلفل وبصل,950,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Fumata,فوماتا,"Sauce tomate maison, mozzarella, poulet fumé, oignons",صلصة طماطم منزلية وموتزاريلا ودجاج مدخّن وبصل,1200,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Pizza 4 Fromaggi,بيتزا الأجبان الأربعة,"Sauce tomate maison, mozzarella, gruyère, roquefort, camembert",صلصة طماطم منزلية وموتزاريلا وغرويير وروكفور وكاممبير,1100,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Sept Fromages (7),بيتزا الأجبان السبعة,"Sauce fromagère, mozzarella, cheddar, camembert, gruyère, roquefort, gouda",صلصة الجبن وموتزاريلا وشيدر وكاممبير وغرويير وروكفور وغودا,1300,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Norvégienne,النرويجية,"Sauce blanche, mozzarella, saumon fumé, tranche de citron",صلصة بيضاء وموتزاريلا وسلمون مدخّن وشريحة ليمون,1500,oui
+Pizza Napolitaine,بيتزا نابوليتانية,Pizza Burrata,بيتزا بوراتا,"Sauce tomate maison, burrata, tomate fraîche, crème balsamique, noix",صلصة طماطم منزلية وبوراتا وطماطم طازجة وكريمة البلسميك وجوز,1500,oui
+Pasta,باستا,Penne all'Arrabbiata,بيني أرابياتا,"Sauce tomate, tomate concassée, peperoncino",صلصة طماطم وطماطم مفرومة وفلفل حار,700,oui
+Pasta,باستا,Spaghetti Bolognaise,سباغيتي بولونيز,"Viande hachée, sauce bolognaise",لحم مفروم بصلصة البولونيز,900,oui
+Pasta,باستا,Spaghetti Aglio Olio Peperoncino,سباغيتي بالثوم وزيت الزيتون والفلفل الحار,"Spaghetti, ail, persil, peperoncino, huile d'olive",سباغيتي بالثوم والبقدونس والفلفل الحار وزيت الزيتون,900,oui
+Pasta,باستا,Lasagne Sauce Bolognaise,لازانيا بصلصة البولونيز,Lasagnes à la bolognaise,لازانيا على طريقة البولونيز,1000,oui
+Pasta,باستا,Tagliatelle Alfredo,تالياتيلي ألفريدو,"Sauce fromagère, poulet pané, champignons frais",صلصة الجبن ودجاج مقرمش وفطر طازج,1200,oui
+Pasta,باستا,Tagliatelles Poulet aux Champignons Frais,تالياتيلي بالدجاج والفطر الطازج,"Sauce blanche, poulet, champignons frais",صلصة بيضاء ودجاج وفطر طازج,1000,oui
+Pasta,باستا,Penne à la Carbonara,بيني كاربونارا,"Sauce blanche, oignon, poulet fumé",صلصة بيضاء وبصل ودجاج مدخّن,1200,oui
+Pasta,باستا,Penne Burrata Rossa,بيني بوراتا روسّا,"Sauce tomate, tomate concassée surmontées d'une burrata fondante",صلصة طماطم وطماطم مفرومة تعلوها بوراتا ذائبة,1800,oui
+Raviolis,رافيولي,Raviolis au Poulet et Champignons,رافيولي بالدجاج والفطر,"Raviolis maison au poulet et champignons, servis avec une sauce onctueuse",رافيولي منزلية بالدجاج والفطر، تُقدَّم مع صلصة كريمية ناعمة,1000,oui
+Raviolis,رافيولي,Raviolis Vita Rosa (Saumon Fumé),رافيولي فيتا روزا بالسلمون المدخّن,"Raviolis maison au saumon fumé, nappés d'une sauce crémeuse",رافيولي منزلية بالسلمون المدخّن مغطّاة بصلصة كريمية,1400,oui
+Raviolis,رافيولي,Raviolis aux Crevettes,رافيولي بالجمبري,"Raviolis maison aux crevettes, servis avec une sauce rosée",رافيولي منزلية بالجمبري، تُقدَّم مع صلصة وردية,1500,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Spaghetti Aglio Olio Peperoncino aux Crevettes,سباغيتي بالثوم والفلفل الحار والجمبري,"Spaghetti, crevettes, ail, persil, peperoncino, huile d'olive",سباغيتي بالجمبري والثوم والبقدونس والفلفل الحار وزيت الزيتون,1500,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Linguine aux Crevettes,لينغويني بالجمبري,"Crevettes, sauce tomate maison, ail et herbes",جمبري بصلصة طماطم منزلية مع الثوم والأعشاب,1500,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Marbonara,ماربونارا,"Crevettes avec champignons frais, sauce rosée, ail et herbes fraîches",جمبري مع فطر طازج وصلصة وردية وثوم وأعشاب طازجة,1700,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Tagliatelles au Saumon Fumé,تالياتيلي بالسلمون المدخّن,"Sauce rosée, saumon fumé",صلصة وردية وسلمون مدخّن,1600,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Linguine Frutti di Mare,لينغويني بثمار البحر,"Une sélection de fruits de mer, sauce tomate maison, ail et herbes",تشكيلة من ثمار البحر بصلصة طماطم منزلية مع الثوم والأعشاب,2000,oui
+Pasta ai Frutti di Mare,باستا بثمار البحر,Spaghetti Mare & Olio,سباغيتي ماري إي أوليو,"Fruits de mer variés, ail, huile d'olive extra vierge et herbes fraîches",ثمار بحر متنوعة مع الثوم وزيت الزيتون البكر الممتاز والأعشاب الطازجة,2100,oui
+Risotto,ريزوتو,Risotto Poulet Champignons,ريزوتو بالدجاج والفطر,Risotto crémeux au poulet et champignons,ريزوتو كريمي بالدجاج والفطر,1200,oui
+Risotto,ريزوتو,Risotto Crevettes,ريزوتو بالجمبري,Risotto aux crevettes et sauce rosée,ريزوتو بالجمبري وصلصة وردية,1500,oui
+Risotto,ريزوتو,Risotto aux Frutti di Mare,ريزوتو بثمار البحر,Risotto aux fruits de mer et sauce tomate,ريزوتو بثمار البحر وصلصة الطماطم,1900,oui
+Volailles & Plats,دواجن وأطباق,Suprêmes de Poulet Grillé,صدور دجاج مشوية,"Poulet grillé à la perfection, tendre et savoureux",دجاج مشوي بإتقان، طريّ وغني بالنكهة,900,oui
+Volailles & Plats,دواجن وأطباق,Poulet à la Milanaise,دجاج على الطريقة الميلانية,"Escalope panée, quartier de citron, sauce verde",إسكالوب مقرمش مع شريحة ليمون وصلصة خضراء,1000,oui
+Volailles & Plats,دواجن وأطباق,Escalope à la Parisienne,إسكالوب على الطريقة الباريسية,Escalope accompagnée d'une savoureuse sauce aux champignons,إسكالوب يُقدَّم مع صلصة فطر شهية,1200,oui
+Volailles & Plats,دواجن وأطباق,Poulet Piccata,دجاج بيكاتا,"Escalopes de poulet dorées, accompagnées d'une sauce citronnée et de câpres",شرائح دجاج ذهبية مع صلصة الليمون والكبّار,1200,oui
+Volailles & Plats,دواجن وأطباق,Cordon Bleu,كوردون بلو,Escalopes de poulet panées garnies de fromage fondant et de poulet fumé,شرائح دجاج مقرمشة محشوّة بالجبن الذائب والدجاج المدخّن,1200,oui
+Volailles & Plats,دواجن وأطباق,Pollo alla Cacciatora,دجاج كاتشاتورا,"Poulet mijoté dans une sauce tomate avec des poivrons, des olives, des oignons et des herbes",دجاج مطهو على نار هادئة في صلصة طماطم مع الفلفل والزيتون والبصل والأعشاب,1400,oui
+Volailles & Plats,دواجن وأطباق,Poulet Parmigiana,دجاج بارميجانا,"Escalope de poulet panée, nappée d'une sauce tomate maison et de fromage fondant, accompagnée de pâtes",إسكالوب دجاج مقرمش بصلصة طماطم منزلية وجبن ذائب، يُقدَّم مع الباستا,1400,oui
+Viandes & Grillades,لحوم ومشويات,Entrecôte Grillée,أنتركوت مشوي,"Entrecôte grillée à la perfection, tendre et savoureuse",أنتركوت مشوي بإتقان، طريّ وغني بالنكهة,2200,oui
+Viandes & Grillades,لحوم ومشويات,Entrecôte Sauce Poivre,أنتركوت بصلصة الفلفل,"Entrecôte grillée, nappée d'une onctueuse sauce au poivre",أنتركوت مشوي مغطّى بصلصة فلفل كريمية,2300,oui
+Viandes & Grillades,لحوم ومشويات,Entrecôte Sauce Champignon,أنتركوت بصلصة الفطر,"Entrecôte grillée, nappée d'une délicate sauce aux champignons frais",أنتركوت مشوي مغطّى بصلصة رقيقة من الفطر الطازج,2400,oui
+Viandes & Grillades,لحوم ومشويات,Entrecôte à l'Italienne,أنتركوت على الطريقة الإيطالية,"Entrecôte grillée, sauce tomate parfumée, olives, herbes aromatiques, champignons frais et poivrons",أنتركوت مشوي بصلصة طماطم عطرة مع الزيتون والأعشاب العطرية والفطر الطازج والفلفل,2500,oui
+Viandes & Grillades,لحوم ومشويات,Filet de Bœuf Grillé,فيليه بقري مشوي,"Filet de bœuf grillé, une pièce tendre et juteuse",فيليه بقري مشوي، قطعة طرية وغنية بالعصارة,2400,oui
+Viandes & Grillades,لحوم ومشويات,Filet de Bœuf Sauce Poivre,فيليه بقري بصلصة الفلفل,Tendre filet sublimé par une onctueuse sauce au poivre,فيليه طريّ تزيّنه صلصة فلفل كريمية,2600,oui
+Viandes & Grillades,لحوم ومشويات,Filet de Bœuf Sauce Champignon,فيليه بقري بصلصة الفطر,Filet tendre nappé d'une savoureuse sauce aux champignons,فيليه طريّ مغطّى بصلصة فطر شهية,2700,oui
+Viandes & Grillades,لحوم ومشويات,Filet de Bœuf à l'Italienne,فيليه بقري على الطريقة الإيطالية,"Filet tendre, sauce tomate parfumée, olives, herbes aromatiques, champignons frais et poivrons",فيليه طريّ بصلصة طماطم عطرة مع الزيتون والأعشاب العطرية والفطر الطازج والفلفل,2900,oui
+Jus Naturels,عصائر طبيعية,Jus d'Orange,عصير برتقال,Jus frais pressé,عصير طازج معصور في الحال,400,oui
+Jus Naturels,عصائر طبيعية,Jus de Citron,عصير ليمون,Citronnade fraîche maison,ليموناضة منزلية منعشة,400,oui
+Jus Naturels,عصائر طبيعية,Jus de Banane,عصير موز,Jus onctueux à la banane,عصير موز كريمي,400,oui
+Jus Naturels,عصائر طبيعية,Mojito Classique,موهيتو كلاسيكي,Fraîcheur citron vert et menthe,انتعاش الليمون الأخضر والنعناع,400,oui
+Jus Naturels,عصائر طبيعية,Pink Mojito,موهيتو وردي,Mojito fruité aux notes rouges,موهيتو فاكهي بنكهة الفواكه الحمراء,450,oui
+Jus Naturels,عصائر طبيعية,Cocktail du Jour,كوكتيل اليوم,Création fraîche du bar,ابتكار طازج من البار,500,oui
+Desserts,حلويات,Tiramisu Classique,تيراميسو كلاسيكي,Recette italienne traditionnelle,الوصفة الإيطالية التقليدية,600,oui
+Desserts,حلويات,Tiramisu Pistacchio,تيراميسو بالفستق,Tiramisu crémeux à la pistache,تيراميسو كريمي بالفستق,800,oui
+Desserts,حلويات,Nougat Glacé,نوغا مثلّجة,Dessert glacé artisanal,حلوى مثلّجة محضّرة يدوياً,500,oui
+Desserts,حلويات,Crème Brûlée,كريم بروليه,Crème vanillée et fine croûte caramélisée,كريمة بالفانيليا تعلوها قشرة رقيقة مكرملة,500,oui
+Desserts,حلويات,Fondant au Chocolat et sa Boule de Glace,فوندان الشوكولاتة مع كرة مثلّجات,Cœur coulant au chocolat servi avec glace,قلب شوكولاتة ذائب يُقدَّم مع المثلّجات,600,oui
